@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Louis 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Syncopate:wght@400;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-red: #e63946; --bg-dark: #0f0f0f; --text-light: #f1f1f1; --orange: #ff5e00; }
+        * { box-sizing: border-box; }
+        
+        body, html { 
+            margin: 0; padding: 0; height: 100%; 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: var(--text-light); 
+            overflow: hidden; 
+        }
+
+        .background-animate { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: linear-gradient(45deg, #0f0f0f, #1a1a1a, #2d0a0a); 
+            background-size: 400% 400%; animation: gradientBG 15s ease infinite; z-index: -1; 
+        }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* MENU NAVIGATION */
+        nav { 
+            position: fixed; top: 0; width: 100%; 
+            background: rgba(0,0,0,0.9); border-bottom: 1px solid rgba(255,255,255,0.1); 
+            z-index: 1000; padding: 15px 0; 
+        }
+        nav ul { display: flex; justify-content: center; list-style: none; margin: 0; padding: 0; gap: 20px; }
+        nav a { text-decoration: none; color: white; font-family: 'Syncopate', sans-serif; font-size: 0.6rem; letter-spacing: 2px; cursor: pointer; opacity: 0.6; transition: 0.3s; }
+        nav a:hover { color: var(--primary-red); opacity: 1; }
+
+        /* STRUCTURE DES PAGES - CENTRAGE TOTAL */
+        .page { 
+            display: none; height: 100vh; width: 100vw; 
+            padding: 20px; 
+            align-items: center; /* Centre verticalement */
+            justify-content: center; /* Centre horizontalement */
+            animation: fadeIn 0.6s ease-out;
+        }
+        .page.active { display: flex; flex-direction: column; }
+
+        /* AJUSTEMENT SPÉCIFIQUE V-FUEL */
+        #vfuel { justify-content: flex-start; padding-top: 100px; overflow-y: auto; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); 
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 30px; 
+            padding: 40px; width: 100%; max-width: 1100px; 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        h1, h2 { font-family: 'Syncopate', sans-serif; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 4px; }
+        .red { color: var(--primary-red); }
+        p { line-height: 1.6; color: #ccc; font-weight: 300; font-size: 0.95rem; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 25px; text-align: left; }
+        
+        /* BOUTONS */
+        .btn { 
+            display: inline-block; padding: 12px 25px; border: 1px solid var(--primary-red); 
+            border-radius: 50px; color: white; text-decoration: none; 
+            font-family: 'Syncopate'; font-size: 0.7rem; transition: 0.3s; cursor: pointer; background: transparent;
+            margin-top: 20px;
+        }
+        .btn:hover { background: var(--primary-red); box-shadow: 0 0 15px rgba(230,57,70,0.4); }
+
+        /* COMPÉTENCES BADGES */
+        .skill-badge {
+            display: inline-block; padding: 8px 15px; border: 1px solid var(--primary-red);
+            border-radius: 20px; font-size: 0.75rem; margin: 5px; color: white;
+            background: rgba(230,57,70,0.1); transition: 0.3s;
+        }
+
+        /* IMAGE STYLE */
+        .img-real { 
+            width: 100%; 
+            border-radius: 15px; 
+            border: 1px solid rgba(255,255,255,0.1); 
+            display: block;
+        }
+        .situation-text { font-size: 0.8rem; color: #aaa; margin-top: 8px; text-align: center; font-style: italic; }
+
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="background-animate"></div>
+
+    <nav>
+        <ul>
+            <li><a onclick="showPage('accueil')">ACCUEIL</a></li>
+            <li><a onclick="showPage('propos')">À PROPOS</a></li>
+            <li><a onclick="showPage('joconde')">JOCONDE</a></li>
+            <li><a onclick="showPage('vfuel')">V-FUEL</a></li>
+            <li><a onclick="showPage('branding')">DRUM SHOW</a></li>
+            <li><a onclick="showPage('contacts')">CONTACTS</a></li>
+        </ul>
+    </nav>
+
+    <div id="accueil" class="page active">
+        <div class="glass-card">
+            <div style="width: 100px; height: 100px; border: 2px solid var(--primary-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; background: black;"><strong>D.S</strong></div>
+            <h1>RÉALISATION <br>DIGITALE <span class="red">2026</span></h1>
+            <div style="font-family: 'Syncopate'; font-size: 0.7rem; letter-spacing: 6px; margin-bottom: 20px; opacity: 0.6;">FEEL IT</div>
+            <p style="max-width: 800px; margin: 0 auto;">Bienvenue sur mon espace de conception numérique. Ce portfolio regroupe l’ensemble des projets réalisés au cours du semestre, illustrant mon apprentissage des outils IA, des méthodes de design et du développement moderne.</p>
+            <a onclick="showPage('propos')" class="btn">DÉCOUVRIR MES PROJETS</a>
+            <p style="font-size: 0.7rem; margin-top: 30px; opacity: 0.4; letter-spacing: 2px;">BY LOUIS</p>
+        </div>
+    </div>
+
+    <div id="propos" class="page">
+        <div class="glass-card">
+            <h2>À PROPOS <span class="red">DE MOI</span></h2>
+            <div class="grid">
+                <div>
+                    <h3 style="font-family: 'Syncopate'; font-size: 0.7rem; color: var(--primary-red); border-bottom: 1px solid #333; padding-bottom: 10px;">MON PARCOURS</h3>
+                    <p>Étudiant passionné par la conception numérique, je m'efforce de fusionner l'esthétique du design et la puissance des outils technologiques. En 2026, je considère l'IA et le code comme de nouveaux pinceaux permettant de repousser les limites de la créativité.</p>
+                </div>
+                <div>
+                    <h3 style="font-family: 'Syncopate'; font-size: 0.7rem; color: var(--primary-red); border-bottom: 1px solid #333; padding-bottom: 10px;">COMPÉTENCES 2026</h3>
+                    <div style="margin-top: 15px;">
+                        <span class="skill-badge">Conception Web</span>
+                        <span class="skill-badge">Outils IA (Prompting)</span>
+                        <span class="skill-badge">Python Basics</span>
+                        <span class="skill-badge">Adobe Suite</span>
+                        <span class="skill-badge">UI/UX Design</span>
+                        <span class="skill-badge">Stratégie Pub</span>
+                        <span class="skill-badge">Analyse de données</span>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 30px;">
+                <a onclick="showPage('accueil')" class="btn" style="border-color: #555; margin-right: 10px;">RETOUR À L'ACCUEIL</a>
+                <a onclick="showPage('joconde')" class="btn">PROJET SUIVANT</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="joconde" class="page">
+        <div class="glass-card">
+            <h2>02. LA JOCONDE <span class="red">GAMING</span></h2>
+            <div class="grid">
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <img src="image/jocondeleonardo.png" class="img-real" alt="Comparison">
+                    <img src="image/jocondemetaia.png" class="img-real" alt="Rendu Final">
+                </div>
+                <div>
+                    <h3 style="font-family: 'Syncopate'; font-size: 0.7rem; color: var(--primary-red);">L'OBJECTIF & PROMPT</h3>
+                    <p>Détourner un chef-d'œuvre classique en utilisant l'intelligence artificielle pour l'intégrer dans l'univers du gaming.</p>
+                    <div style="background: rgba(0,0,0,0.6); padding: 15px; border-left: 3px solid var(--primary-red); border-radius: 5px; font-family: monospace; font-size: 0.75rem; margin: 15px 0; text-align: left;">
+                        <strong>PROMPT COMPLET :</strong> "Dans une image en paysage 16:9, Invoque mona lisa alias la joconde vue de face dans une photo qui a un casque konix bleu assis sur une chaise gaming qui joue sur un clavier de gaming avec tout un setup gaming mauve les dents sortant souriant avec des yeux qui font des rayon laser bleu comme superman ou..."
+                    </div>
+                    <h3 style="font-family: 'Syncopate'; font-size: 0.7rem; color: var(--primary-red);">LE RÉSULTAT</h3>
+                    <p>Ce projet démontre l'importance de la précision du prompt pour respecter l'identité du personnage tout en changeant radicalement son univers.</p>
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <a onclick="showPage('propos')" class="btn">PRÉCÉDENT</a>
+                <a onclick="showPage('vfuel')" class="btn">SUIVANT</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="vfuel" class="page">
+        <div class="glass-card">
+            <h1 style="font-family: 'Playfair Display'; font-style: italic; font-size: 2rem;">PROJET: V-FUEL, BOISSON ÉNERGISANTE</h1>
+            <p style="margin-bottom: 30px;">Montrer les super-héros les plus puissants dans des moments de fatigue extrême. Si V-FUEL peut les recharger, elle peut recharger n'importe qui.</p>
+            
+            <div class="grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="img-container">
+                    <img src="image/omnimanpiano.png" class="img-real" alt="Omniman">
+                    <div class="situation-text">Situation : Omni-Man portant un piano dans un escalier étroit.</div>
+                </div>
+                <div class="img-container">
+                    <img src="image/shazamselfie.png" class="img-real" alt="Shazam">
+                    <div class="situation-text">Situation : Homelander et Shazam qui font un selfie devant le chaos.</div>
+                </div>
+                <div class="img-container">
+                    <img src="image/supermandepression.png" class="img-real" alt="Superman">
+                    <div class="situation-text">Situation : Superman en plein burn-out, Homelander qui attend son tour.</div>
+                </div>
+                <div class="img-container">
+                    <img src="image/heropapier.png" class="img-real" alt="Bureau">
+                    <div class="situation-text">Situation : Superman et les autres héros assommés par la paperasse.</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+                <p>Ce projet m'a permis de travailler sur la narration visuelle et de conserver la crédibilité des personnages dans un décor absurde.</p>
+            </div>
+            <div class="btn-nav-group">
+                <a onclick="showPage('joconde')" class="btn">PRÉCÉDENT</a>
+                <a onclick="showPage('branding')" class="btn">SUIVANT</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="branding" class="page">
+        <div class="glass-card">
+            <h2>BRANDING : <span style="color:var(--orange)">DRUM SHOW</span></h2>
+            <div class="grid">
+                <div>
+                    <h3 style="font-family: 'Syncopate'; font-size: 0.7rem; color: var(--orange); border-bottom: 1px solid #333; padding-bottom: 5px;">L'OBJECTIF</h3>
+                    <p>Créer une identité forte pour 'DRUM SHOW', une marque liée à l'univers de la batterie et de la performance. J'ai conçu un logo capable de transmettre l'énergie et la puissance de l'instrument.</p>
+                    <h3 style="font-family: 'Syncopate'; font-size: 0.7rem; color: var(--orange); margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">LA TYPOGRAPHIE</h3>
+                    <p>Une police bâton, moderne et épaisse pour évoquer la solidité des baguettes de batterie.</p>
+                </div>
+                <div>
+                    <h3 style="font-family: 'Syncopate'; font-size: 0.7rem; color: var(--orange); border-bottom: 1px solid #333; padding-bottom: 5px;">LES COULEURS</h3>
+                    <p>L'orange symbolise l'énergie créative, tandis que le noir apporte le côté professionnel "Rock/Show".</p>
+                    <img src="image/drumshow.png" class="img-real" style="border: 1px solid var(--orange); margin-top: 15px;" alt="Logo Drum Show">
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <a onclick="showPage('vfuel')" class="btn">PRÉCÉDENT</a>
+                <a onclick="showPage('contacts')" class="btn">PAGE FINALE</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="contacts" class="page">
+        <div class="glass-card">
+            <span class="red" style="font-family: 'Syncopate'; font-size: 1.5rem;">08</span>
+            <h1>CONTACT</h1>
+            <p>Une question, un avis ou une demande ? L'équipe est à ton écoute.</p>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 20px;">
+                <a href="https://www.instagram.com/stify_974/?hl=fr" target="_blank" class="contact-item btn" style="width: 250px;">📸 INSTAGRAM</a>
+                <a href="tel:0693800543" class="contact-item btn" style="width: 250px;">📞 0693 80 05 43</a>
+                <a href="mailto:louiscarron3@gmail.com" class="contact-item btn" style="width: 250px;">✉️ EMAIL</a>
+            </div>
+            <a onclick="showPage('accueil')" class="btn" style="margin-top: 40px; border-color: #555;">RETOUR AU DÉBUT</a>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            const container = document.getElementById(pageId);
+            container.scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
